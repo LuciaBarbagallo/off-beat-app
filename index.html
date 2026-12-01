@@ -86,21 +86,6 @@ main.wrap{padding-top:8px;padding-bottom:8px}
 .chip[aria-pressed=true]::before{opacity:.55}
 .sublabel{margin:14px 0 2px;font-size:15px;color:var(--quiet)}
 .watchcheck .chips{margin-bottom:4px}
-.qstep{margin:0;border-top:1px solid var(--line)}
-.qstep.last{border-bottom:1px solid var(--line);margin-bottom:clamp(48px,9vh,88px)}
-.q summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 16px;padding:20px 0;min-height:68px;cursor:pointer}
-.q summary::-webkit-details-marker{display:none}
-.q summary h2{font-size:var(--big)}
-.qa{grid-column:1;font-size:15px;color:var(--quiet)}
-.qa.set{color:var(--ink)}
-.qa.set::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--hl);box-shadow:0 0 10px var(--hl);margin-right:8px;vertical-align:1px}
-.q summary::after{content:"";grid-row:1/span 2;grid-column:2;width:12px;height:12px;border-right:1.5px solid var(--quiet);border-bottom:1.5px solid var(--quiet);transform:rotate(45deg) translate(-3px,-3px);transition:transform .3s}
-.q[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
-.q summary:hover h2{opacity:.85}
-.q .hint{margin:0 0 14px;color:var(--quiet);font-size:15px}
-.q .hint b{color:var(--ink);font-weight:500}
-.qbody{padding:0 0 26px;animation:qin .35s ease}
-@keyframes qin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .moodsearch{margin:0 0 14px}
 .moodsearch input{width:100%;max-width:520px;font:inherit;font-size:20px;padding:8px 0;min-height:48px;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:transparent;color:var(--ink)}
 .moodsearch input::placeholder{color:#6f6f6f}
@@ -239,10 +224,8 @@ footer p{margin:0 0 6px}
 </header>
 
 <main class="wrap">
-  <section class="qstep" aria-labelledby="h-mood">
-    <details class="q" id="q-mood">
-      <summary><h2 id="h-mood">How are you feeling?</h2><span class="qa" id="a-mood"></span></summary>
-      <div class="qbody">
+  <section class="step" aria-labelledby="h-mood">
+    <h2 id="h-mood">How are you feeling?</h2>
     <p class="hint">Type it in your own words, or pick the word that fits best.</p>
     <div class="moodsearch">
       <label for="moodText" class="sr">Type how you feel</label>
@@ -255,50 +238,33 @@ footer p{margin:0 0 6px}
       <p>Talking to someone you trust, or your GP, can help too.</p>
     </div>
     <div class="chips" id="moods" role="group" aria-labelledby="h-mood"></div>
-      </div>
-    </details>
   </section>
 
-  <section class="qstep sleepstep" aria-labelledby="h-sleep">
-    <details class="q" id="q-sleep">
-      <summary><h2 id="h-sleep">How did you sleep?</h2><span class="qa" id="a-sleep"></span></summary>
-      <div class="qbody">
+  <section class="step sleepstep" aria-labelledby="h-sleep">
+    <h2 id="h-sleep">How did you sleep?</h2>
     <p class="hint">Optional. It helps pick the right energy for today.</p>
     <div class="chips" id="sleep" role="group" aria-labelledby="h-sleep"></div>
-      </div>
-    </details>
   </section>
 
-  <section class="qstep watchcheck" aria-labelledby="h-wc">
-    <details class="q" id="q-wc">
-      <summary><h2 id="h-wc">What does your watch say?</h2><span class="qa" id="a-wc"></span></summary>
-      <div class="qbody">
+  <section class="step watchcheck" aria-labelledby="h-wc">
+    <h2 id="h-wc">What does your watch say?</h2>
     <p class="hint">Optional. If you wear a smartwatch, glance at its stress and energy readings and tap what they show. Your playlists update straight away. Off-beat doesn't connect to your watch.</p>
     <p class="sublabel" id="l-stress">Stress</p>
     <div class="chips" id="wStress" role="group" aria-labelledby="l-stress"></div>
     <p class="sublabel" id="l-energy">Energy</p>
     <div class="chips" id="wEnergy" role="group" aria-labelledby="l-energy"></div>
-      </div>
-    </details>
   </section>
 
-  <section class="qstep" aria-labelledby="h-intent">
-    <details class="q" id="q-intent">
-      <summary><h2 id="h-intent">What do you want from music right now?</h2><span class="qa" id="a-intent"></span></summary>
-      <div class="qbody">
+  <section class="step" aria-labelledby="h-intent">
+    <h2 id="h-intent">What do you want from music right now?</h2>
     <p class="hint">Not every grey day needs cheering up.</p>
     <div class="intents" id="intents" role="group" aria-labelledby="h-intent"></div>
-      </div>
-    </details>
   </section>
 
-  <section class="qstep last" aria-labelledby="h-taste">
-    <details class="q" id="q-taste">
-      <summary><h2 id="h-taste">Your sounds</h2><span class="qa" id="a-taste"></span></summary>
-      <div class="qbody">
-        <p class="hint">Optional. Pick a few styles you like.</p>
-        <div class="chips" id="genres" role="group" aria-label="Favourite styles of music"></div>
-      </div>
+  <section class="step" aria-labelledby="h-taste">
+    <details class="taste" id="tasteBox">
+      <summary id="h-taste">Your sounds <span class="sr">(optional)</span>&nbsp;<span id="tasteCount" style="font-weight:400;color:var(--quiet)">optional</span></summary>
+      <div class="chips" id="genres" role="group" aria-label="Favourite styles of music"></div>
     </details>
   </section>
 
@@ -537,6 +503,7 @@ function renderChoices(){
   $('moods').innerHTML = MOODS.map(m => `<button type="button" class="chip" data-mood="${esc(m)}" aria-pressed="${state.mood === m}">${esc(m)}</button>`).join('');
   $('intents').innerHTML = INTENTS.map(x => `<button type="button" class="intent" data-intent="${x.id}" aria-pressed="${state.intent === x.id}"><b>${esc(x.name)}</b><span>${esc(x.desc)}</span></button>`).join('');
   $('genres').innerHTML = GENRES.map(g => `<button type="button" class="chip" data-genre="${esc(g)}" aria-pressed="${state.genres.includes(g)}">${esc(g)}</button>`).join('');
+  $('tasteCount').textContent = state.genres.length ? state.genres.join(', ') : 'optional';
 }
 
 function renderResults(){
@@ -574,7 +541,7 @@ function renderResults(){
     </article>`).join('');
 }
 
-function renderAll(){ renderChoices(); renderResults(); applyPalette(); updateAnswers(); if (typeof setPlayButtons === 'function') setPlayButtons(); }
+function renderAll(){ renderChoices(); renderResults(); applyPalette(); if (typeof setPlayButtons === 'function') setPlayButtons(); }
 
 /* ---------- Weather ---------- */
 const hhmm = iso => iso ? iso.slice(11, 16) : '';
@@ -787,40 +754,6 @@ $('moodText').addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.p
     }, 450);
   }
 }
-
-/* ---------- Questions as an accordion: show the answer on each row, open only what's needed ---------- */
-function setAnswer(id, text, isSet){ const el = $(id); if (!el) return; el.textContent = text; el.classList.toggle('set', !!isSet); }
-function updateAnswers(){
-  setAnswer('a-mood', state.mood || 'Choose a word, or type how you feel', !!state.mood);
-  setAnswer('a-sleep', state.sleep || 'Optional', !!state.sleep);
-  const w = [state.wstress && 'Stress ' + state.wstress.toLowerCase(), state.wenergy && 'Energy ' + state.wenergy.toLowerCase()].filter(Boolean).join(' · ');
-  setAnswer('a-wc', w || 'Optional', !!w);
-  const it = INTENTS.find(x => x.id === state.intent);
-  setAnswer('a-intent', it ? it.name : 'Choose one to see your playlists', !!it);
-  setAnswer('a-taste', state.genres.length ? state.genres.join(', ') : 'Optional', state.genres.length > 0);
-}
-function closeQ(id){ const d = $(id); if (d) d.open = false; }
-function openQ(id){ const d = $(id); if (d){ d.open = true; } }
-function advanceFrom(kind){
-  if (kind === 'mood'){ closeQ('q-mood'); if (!state.intent) openQ('q-intent'); $('q-mood').querySelector('summary').focus(); }
-  else if (kind === 'sleep'){ closeQ('q-sleep'); $('q-sleep').querySelector('summary').focus(); }
-  else if (kind === 'watch' && state.wstress && state.wenergy){ closeQ('q-wc'); $('q-wc').querySelector('summary').focus(); }
-  else if (kind === 'intent'){
-    closeQ('q-intent');
-    const r = $('results');
-    if (r && r.scrollIntoView) r.scrollIntoView({behavior: matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
-    $('q-intent').querySelector('summary').focus({preventScroll:true});
-  }
-}
-document.addEventListener('click', ev => {
-  const b = ev.target.closest('button'); if (!b) return;
-  if (b.dataset.mood && state.mood) advanceFrom('mood');
-  else if (b.dataset.sleep && state.sleep) advanceFrom('sleep');
-  else if ((b.dataset.wstress || b.dataset.wenergy)) advanceFrom('watch');
-  else if (b.dataset.intent) advanceFrom('intent');
-});
-/* opening state: only the next thing that's needed */
-if (!state.mood) openQ('q-mood'); else if (!state.intent) openQ('q-intent');
 
 /* ---------- Install as an app ---------- */
 const standalone = IN_APP;
